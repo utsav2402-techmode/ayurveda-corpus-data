@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy &amp; Educational Disclaimer — SutraScan</title>
+  <style>:root {
+  --bg: #FAF5EB;
+  --surface: #FFFDF8;
+  --text: #2A1D17;
+  --muted: #655249;
+  --accent: #8B220D;
+  --border: #E5D8C5;
+  --warn-bg: #FFF4E5;
+  --warn-border: #D97706;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #120E0C;
+    --surface: #1B1512;
+    --text: #F5ECE0;
+    --muted: #B8A699;
+    --accent: #F08A5D;
+    --border: #30251F;
+    --warn-bg: #261B12;
+    --warn-border: #D97706;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  padding: 24px 16px 64px;
+}
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px 28px;
+}
+h1 { margin-top: 0; font-size: 1.85rem; color: var(--accent); line-height: 1.25; }
+h2 { margin-top: 2rem; font-size: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+p, li { font-size: 0.98rem; }
+ul { padding-left: 20px; }
+li { margin-bottom: 8px; }
+a { color: var(--accent); }
+.meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
+.callout {
+  background: var(--warn-bg);
+  border-left: 4px solid var(--warn-border);
+  padding: 14px 16px;
+  border-radius: 8px;
+  margin: 18px 0;
+}
+.nav { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; font-size: 0.9rem; }
+footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.88rem; }</style>
+</head>
+<body>
+  <main>
+    <nav class="nav">
+      <a href="../">Legal Home</a>
+      <a href="../terms/">Terms of Use</a>
+    </nav>
+    <h1>Privacy Policy &amp; Educational Disclaimer</h1>
+    <p class="meta">
+      <strong>Effective Date:</strong> December 19, 2026<br />
+      <strong>Application:</strong> SutraScan (<code>com.bjbt.sutrascan</code>)<br />
+      <strong>Developer &amp; Grievance Contact:</strong> bjbtlabs (<a href="mailto:bjbtlabs@gmail.com">bjbtlabs@gmail.com</a>)
+    </p>
+
+    <h2>1. Overview &amp; Offline-First Architecture</h2>
+    <p>SutraScan is an <strong>offline-first classical Ayurveda reference and study application</strong>. We do not require user accounts, logins, or registration, and we do not operate backend servers that collect, track, profile, or sell your personal data, reading history, searches, bookmarks, or study notes.</p>
+    <p>All core study features—reading 23 classical texts, multi-script search, parallel verses, Sanskrit dictionary lookups, Sandhi-Viccheda (पदच्छेद) word breaking, camera/image OCR scanning, notebooks, and optional on-device AI explanations—execute <strong>locally on your device</strong>.</p>
+
+    <h2>2. Data Stored &amp; Processed Locally on Your Device</h2>
+    <ul>
+      <li><strong>Study Data (<code>user_data.db</code> &amp; Local Preferences):</strong> Bookmarks, personal notes, recent jumps, recent dictionary lookups, cached on-device AI explanations, and theme/script preferences remain strictly on your device. Android cloud Auto-Backup is disabled (<code>allowBackup="false"</code>) so local study data is not copied to external cloud backups without your action.</li>
+      <li><strong>Camera &amp; Photo Picker (Scan-to-Search &amp; Share-to-Scan):</strong> When you scan a printed verse, select an image through the system Photo Picker, or share a screenshot to SutraScan, text recognition runs <strong>100% on-device</strong> using Google ML Kit Devanagari Text Recognition. Temporary downscaled/cropped images are deleted immediately after OCR and are never uploaded or shared.</li>
+      <li><strong>Optional On-Device AI (<code>AyurParam 2.9B</code>):</strong> If you choose to download the optional offline AI model, all inference runs <strong>100% locally</strong> on your device. If you tap <strong>Report Issue</strong> on an AI output, that cached explanation is immediately cleared locally on your device, and you may optionally send feedback using your own email app.</li>
+      <li><strong>One-Tap Local Data Erasure:</strong> You can delete all locally stored study data (bookmarks, notes, recent jumps, dictionary history, and AI cache) at any time via <strong>Settings &rarr; More &amp; Advanced &rarr; Erase All Local Study Data</strong>, or by uninstalling SutraScan.</li>
+    </ul>
+
+    <h2>3. Network Requests &amp; Third-Party Services</h2>
+    <p>SutraScan contains <strong>no third-party advertising SDKs, no ad trackers, and no behavioral analytics</strong>. Internet access is used solely for explicit, user-initiated actions:</p>
+    <ul>
+      <li><strong>Pinned HTTPS Offline Pack Downloads:</strong> When you download or update the Classical Corpus database, Sanskrit Dictionary database (GitHub Releases), or optional offline AI weights (Hugging Face), your device connects directly over HTTPS to pinned official hosting URLs. Standard HTTP connection metadata (such as IP address) is governed by GitHub's and Hugging Face's respective privacy policies.</li>
+      <li><strong>In-App Purchases &amp; Subscriptions (Google Play Billing, Apple App Store &amp; RevenueCat):</strong> Optional <strong>SutraScan Pro</strong> subscriptions, Founder Lifetime Pass upgrades, and Tip Jar contributions are processed by Google Play / Apple and verified via <strong>RevenueCat</strong> to manage entitlements and Restore Purchases. RevenueCat processes anonymous app user identifiers and purchase receipt metadata under <a href="https://www.revenuecat.com/privacy">RevenueCat's Privacy Policy</a> and <a href="https://policies.google.com/privacy">Google Play's Privacy Policy</a>. bjbtlabs never receives your card, UPI, or banking details.</li>
+      <li><strong>Support &amp; Feature Requests:</strong> Tapping <strong>Request a Feature</strong> or sending an AI issue report opens your own email client (<code>mailto:bjbtlabs@gmail.com</code>) with basic non-personal diagnostics (app version, OS, installed text count). Nothing is transmitted unless you explicitly press Send.</li>
+    </ul>
+
+    <h2>4. Permissions Used</h2>
+    <ul>
+      <li><strong>Camera (<code>CAMERA</code>):</strong> Used only when you open Scan-to-Search to capture verses for on-device OCR.</li>
+      <li><strong>System Photo Picker / Share Receiver:</strong> Used only when you pick or share an image/text for on-device OCR. SutraScan blocks broad media-library read permissions on Android.</li>
+      <li><strong>Internet &amp; Network State:</strong> Used only for optional offline pack downloads, update checks, and billing entitlement verification.</li>
+    </ul>
+
+    <h2>5. Children's Privacy</h2>
+    <p>SutraScan is an academic reference tool designed for college students, scholars, and practitioners (ages 18+). We do not knowingly collect personal information from children under 13 (or the applicable age of digital consent in your jurisdiction).</p>
+
+    <h2>6. Educational &amp; Medical Disclaimer</h2>
+    <div class="callout">
+      <strong>SutraScan is strictly an academic, historical, and educational reference tool for studying classical Ayurvedic literature.</strong>
+      <ul>
+        <li><strong>Not Medical Advice:</strong> Nothing in SutraScan—including classical Sanskrit verses, dictionary entries, parallel verse mappings, or experimental on-device AI explanations—constitutes medical advice, clinical diagnosis, prescription guidance, or treatment recommendations.</li>
+        <li><strong>Rasaśāstra &amp; Toxicology Notice:</strong> Historical mineral, metallic, and toxicology formulations described in classical texts (including <em>Rasaratna Samuccaya</em> and <em>Viṣaroga</em> chapters) are presented solely for academic and historical study. Never attempt preparation or self-medication; always consult a qualified, registered medical or Ayurvedic practitioner.</li>
+        <li><strong>Experimental AI Accuracy:</strong> Optional on-device AI explanations are a beta comprehension aid and may contain errors. Always verify academic or clinical points against primary classical texts, authoritative <em>Vyākhyās</em>, and qualified faculty.</li>
+      </ul>
+    </div>
+
+    <h2>7. Open-Source &amp; Open-Data Attributions</h2>
+    <ul>
+      <li><strong>Sanskrit Dictionary:</strong> Derived from the Cologne Digital Sanskrit Lexicon (<em>Monier-Williams</em> &amp; <em>Apte</em>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</li>
+      <li><strong>Wave 2 Classical Corpus Additions:</strong> <em>Śārṅgadhara Saṃhitā</em>, <em>Bhāvaprakāśa Saṃhitā</em>, <em>Bhela Saṃhitā</em>, and <em>Rasaratna Samuccaya (Ch. 1–18)</em> sourced from Sanskrit Wikisource (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</li>
+      <li><strong>Optional Offline AI Model:</strong> Quantized GGUF weights of BharatGen's <em>AyurParam</em> (Apache 2.0 License).</li>
+    </ul>
+    <p>Full attributions and modification notices are available inside the app under <strong>Settings &rarr; Open Source &amp; Licenses</strong>.</p>
+
+    <h2>8. Changes &amp; Contact (DPDP / GDPR Inquiries)</h2>
+    <p>We may update this Privacy Policy as SutraScan evolves; the effective date at the top will reflect the latest revision. For privacy questions, support-email deletion requests, or copyright/attribution inquiries, email <a href="mailto:bjbtlabs@gmail.com">bjbtlabs@gmail.com</a>.</p>
+
+    <footer>&copy; 2026 bjbtlabs &middot; SutraScan</footer>
+  </main>
+</body>
+</html>
