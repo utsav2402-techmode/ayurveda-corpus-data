@@ -65,17 +65,17 @@ footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--border
     <nav class="nav">
       <a href="../">Legal Home</a>
       <a href="../terms/">Terms of Use</a>
-      <a href="#account-deletion">Account Deletion</a>
+      <a href="../delete-account/">Account Deletion</a>
     </nav>
     <h1>Privacy Policy &amp; Educational Disclaimer</h1>
     <p class="meta">
-      <strong>Effective Date:</strong> December 25, 2026<br />
+      <strong>Effective Date:</strong> December 28, 2026<br />
       <strong>Application:</strong> SutraScan (<code>com.bjbt.sutrascan</code>)<br />
       <strong>Developer &amp; Grievance Contact:</strong> bjbtlabs (<a href="mailto:bjbtlabs@gmail.com">bjbtlabs@gmail.com</a>)
     </p>
 
     <h2>1. Overview &amp; Offline-First Architecture</h2>
-    <p>SutraScan is an <strong>offline-first classical Ayurveda reference and study application</strong>. Signing in with Google is <strong>100% optional</strong>—all core offline reading, search, dictionary, and scan features work without an account. We include <strong>zero advertising SDKs</strong> and do <strong>not</strong> sell or share personal data with third parties.</p>
+    <p>SutraScan is an <strong>offline-first classical Ayurveda reference and study application</strong>. Signing in (with Google or email &amp; password) is <strong>100% optional</strong>—all core offline reading, search, dictionary, and scan features work without an account. We include <strong>zero advertising SDKs</strong> and do <strong>not</strong> sell or share personal data with third parties.</p>
     <p>All core study features—reading classical texts, multi-script search, parallel verses, Sanskrit dictionary lookups, Sandhi-Viccheda (पदच्छेद) word breaking, camera/image OCR scanning, notebooks, and optional on-device AI explanations—execute <strong>strictly locally on your device</strong>.</p>
 
     <h2>2. Data Stored &amp; Processed Locally on Your Device</h2>
@@ -87,28 +87,28 @@ footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--border
     </ul>
 
     <h2>3. Optional Cloud Account &amp; Sync</h2>
-    <p>Signing in with Google is <strong>100% optional</strong>. All core offline reading, search, dictionary, and scan features remain fully usable without creating an account or signing in.</p>
-    <p>If you choose to sign in with Google to back up and sync your study data across devices, SutraScan stores the following data on <strong>Supabase (<code>ap-south-1</code>, Mumbai, India)</strong>:</p>
+    <p>Signing in (with Google or email &amp; password) is <strong>100% optional</strong>. All core offline reading, search, dictionary, and scan features remain fully usable without creating an account or signing in.</p>
+    <p>If you choose to sign in to back up and sync your study data across devices, SutraScan stores the following data on <strong>Supabase (<code>ap-south-1</code>, Mumbai, India)</strong>:</p>
     <ul>
-      <li><strong>Account Identity:</strong> Your Google display name, email address, and an internal user UUID.</li>
+      <li><strong>Account Identity:</strong> Your display name (when provided by Google), email address, and an internal user UUID.</li>
       <li><strong>Synced Study Data:</strong> Your saved bookmarks (<code>user_bookmarks</code>), personal notes (<code>user_notes</code>), and app state (<code>user_state</code> — reading position, theme/script preferences, and recent jumps).</li>
     </ul>
     <p>All synced data is protected by <strong>HTTPS/TLS encryption in transit</strong> and <strong>PostgreSQL Row-Level Security (RLS)</strong> so each authenticated user can access only their own rows. SutraScan contains <strong>zero ad SDKs</strong>, performs <strong>zero third-party data selling</strong>, and keeps all on-device OCR and AI processing strictly local—scanned images, OCR output, and AI prompts/responses are never uploaded to Supabase.</p>
 
     <section id="account-deletion">
       <h2>4. Account &amp; Cloud Data Deletion</h2>
-      <p>You may permanently delete your optional SutraScan cloud account and all associated synced study data at any time using either method below:</p>
+      <p>You may permanently delete your optional SutraScan cloud account and all associated synced study data at any time. See our dedicated <a href="../delete-account/">Account &amp; Cloud Data Deletion page</a> for complete step-by-step details, or use either method below:</p>
       <ul>
         <li><strong>In-App Deletion (Immediate):</strong> Open SutraScan &rarr; <strong>Settings &rarr; Account &amp; Cloud Backup &rarr; Delete Account &amp; Cloud Data</strong>. This permanently deletes your authentication account and all cloud rows (<code>user_bookmarks</code>, <code>user_notes</code>, and <code>user_state</code>) immediately via the <code>delete_my_account</code> RPC.</li>
-        <li><strong>Web / Email Deletion Request (If App Uninstalled):</strong> Email <a href="mailto:bjbtlabs@gmail.com?subject=SutraScan%20Account%20Deletion%20Request"><code>bjbtlabs@gmail.com</code></a> from the registered Google account email with the subject <code>SutraScan Account Deletion Request</code>. All cloud account and synced study data will be permanently erased within <strong>7 days</strong>.</li>
+        <li><strong>Web / Email Deletion Request (If App Uninstalled):</strong> Email <a href="mailto:bjbtlabs@gmail.com?subject=SutraScan%20Account%20Deletion%20Request"><code>bjbtlabs@gmail.com</code></a> from the registered account email (Google or email/password) — or complete ownership verification — with the subject <code>SutraScan Account Deletion Request</code>. All cloud account and synced study data will be permanently erased within <strong>7–30 days</strong> (typically within 7 days).</li>
       </ul>
-      <p><strong>Zero Retention:</strong> After deletion is completed, <strong>no personal or study data is retained</strong> on our servers.</p>
+      <p><strong>Retention After Deletion:</strong> After deletion is completed, <strong>zero personal or study data is retained</strong> on SutraScan or Supabase servers, and SutraScan maintains zero ad-tracking profiles. Only legally required billing and transaction records held by Google Play, Apple App Store, or RevenueCat remain with those payment providers (which SutraScan cannot delete directly). Note that deleting your account does <strong>not</strong> automatically cancel an active store subscription.</p>
     </section>
 
     <h2>5. Network Requests &amp; Third-Party Services</h2>
     <p>SutraScan contains <strong>no third-party advertising SDKs, no ad trackers, and no behavioral analytics</strong>. Internet access is used solely for explicit, user-initiated actions:</p>
     <ul>
-      <li><strong>Optional Cloud Sync (Supabase, <code>ap-south-1</code>):</strong> When you choose to sign in with Google, SutraScan connects over HTTPS/TLS to Supabase (Mumbai, India) strictly to authenticate your account and sync <code>user_bookmarks</code>, <code>user_notes</code>, and <code>user_state</code> as described in Section 3.</li>
+      <li><strong>Optional Cloud Sync (Supabase, <code>ap-south-1</code>):</strong> When you choose to sign in (with Google or email &amp; password), SutraScan connects over HTTPS/TLS to Supabase (Mumbai, India) strictly to authenticate your account and sync <code>user_bookmarks</code>, <code>user_notes</code>, and <code>user_state</code> as described in Section 3.</li>
       <li><strong>Pinned HTTPS Offline Pack Downloads:</strong> When you download or update the Classical Corpus database, Sanskrit Dictionary database (GitHub Releases), or optional offline AI weights (Hugging Face), your device connects directly over HTTPS to pinned official hosting URLs. Standard HTTP connection metadata (such as IP address) is governed by GitHub's and Hugging Face's respective privacy policies.</li>
       <li><strong>In-App Purchases &amp; Subscriptions (Google Play Billing, Apple App Store &amp; RevenueCat):</strong> Optional <strong>SutraScan Pro</strong> subscriptions, Founder Lifetime Pass upgrades, and Tip Jar contributions are processed by Google Play / Apple and verified via <strong>RevenueCat</strong> to manage entitlements and Restore Purchases. RevenueCat processes anonymous app user identifiers and purchase receipt metadata under <a href="https://www.revenuecat.com/privacy">RevenueCat's Privacy Policy</a> and <a href="https://policies.google.com/privacy">Google Play's Privacy Policy</a>. bjbtlabs never receives your card, UPI, or banking details.</li>
       <li><strong>Support &amp; Feature Requests:</strong> Tapping <strong>Request a Feature</strong> or sending an AI issue report opens your own email client (<code>mailto:bjbtlabs@gmail.com</code>) with basic non-personal diagnostics (app version, OS, installed text count). Nothing is transmitted unless you explicitly press Send.</li>
