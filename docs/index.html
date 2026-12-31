@@ -1,77 +1,218 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SutraScan — Legal &amp; Licensing</title>
-  <style>:root {
-  --bg: #FAF5EB;
-  --surface: #FFFDF8;
-  --text: #2A1D17;
-  --muted: #655249;
-  --accent: #8B220D;
-  --border: #E5D8C5;
-  --warn-bg: #FFF4E5;
-  --warn-border: #D97706;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #120E0C;
-    --surface: #1B1512;
-    --text: #F5ECE0;
-    --muted: #B8A699;
-    --accent: #F08A5D;
-    --border: #30251F;
-    --warn-bg: #261B12;
-    --warn-border: #D97706;
-  }
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.65;
-  padding: 24px 16px 64px;
-}
-main {
-  max-width: 760px;
-  margin: 0 auto;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 32px 28px;
-}
-h1 { margin-top: 0; font-size: 1.85rem; color: var(--accent); line-height: 1.25; }
-h2 { margin-top: 2rem; font-size: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-p, li { font-size: 0.98rem; }
-ul { padding-left: 20px; }
-li { margin-bottom: 8px; }
-a { color: var(--accent); }
-.meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
-.callout {
-  background: var(--warn-bg);
-  border-left: 4px solid var(--warn-border);
-  padding: 14px 16px;
-  border-radius: 8px;
-  margin: 18px 0;
-}
-.nav { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; font-size: 0.9rem; }
-footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.88rem; }</style>
+  <title>SutraScan — Offline Classical Ayurveda Library</title>
+  <meta
+    name="description"
+    content="SutraScan is a distraction-free, 100% offline classical Ayurveda reference library with 24 Saṃhitās &amp; Nighaṇṭus, 10 commentators, Sanskrit dictionaries, and Devanagari OCR."
+  />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="assets/emblem-mark.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main>
-    <h1>SutraScan — Legal &amp; Licensing</h1>
-    <p class="meta">Application: <strong>SutraScan</strong> (<code>com.bjbt.sutrascan</code>) &middot; Developer: <strong>bjbtlabs</strong></p>
-    <p>Official legal policies, educational disclaimer, and open-data attributions for the SutraScan offline classical Ayurveda study application.</p>
-    <ul>
-      <li><a href="./privacy-policy/"><strong>Privacy Policy &amp; Educational Disclaimer</strong></a></li>
-      <li><a href="./terms/"><strong>Terms of Use &amp; Subscriptions</strong></a></li>
-      <li><a href="./delete-account/"><strong>Account &amp; Cloud Data Deletion</strong></a></li>
-      <li><a href="https://github.com/utsav2402-techmode/ayurveda-corpus-data/blob/main/LICENSE-CC-BY-SA-4.0.md"><strong>CC BY-SA 4.0 Corpus &amp; Dictionary Attribution</strong></a></li>
-    </ul>
-    <footer>Contact: <a href="mailto:bjbtlabs@gmail.com">bjbtlabs@gmail.com</a></footer>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html" aria-label="SutraScan Home">
+        <img class="brand-mark" src="assets/emblem-mark.png" alt="" width="34" height="34" />
+        <span class="brand-wordmark">Sutra<span>Scan</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="support.html">Support</a>
+        <a href="https://utsav2402-techmode.github.io/ayurveda-corpus-data/privacy-policy/">Privacy Policy</a>
+        <a href="https://utsav2402-techmode.github.io/ayurveda-corpus-data/terms/">Terms of Use</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">100% Offline &middot; Zero Ads &middot; Zero Tracking</span>
+          <div class="hero-emblem-row">
+            <img class="hero-emblem" src="assets/emblem-mark.png" alt="SutraScan Jyoti-Lotus emblem" width="56" height="56" />
+          </div>
+          <h1>Classical Ayurveda, Always at Hand.</h1>
+          <p class="hero-lead">
+            24 Classical Saṃhitās &amp; Nighaṇṭus, 10 commentators, and Monier-Williams &amp; Apte Sanskrit dictionaries — crafted for students, clinicians, and scholars, completely offline.
+          </p>
+
+          <div class="badge-row" aria-label="Store availability">
+            <div class="store-badge" role="status" aria-label="App Store — Coming Soon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.82 1.14-1.97 1.01-3.12-.98.04-2.18.65-2.88 1.47-.63.73-1.18 1.9-1.03 3.03 1.1.08 2.22-.56 2.9-1.38" />
+              </svg>
+              <span class="store-badge-copy">
+                <span class="store-badge-label">Coming Soon</span>
+                <span class="store-badge-title">App Store</span>
+              </span>
+            </div>
+
+            <div class="store-badge" role="status" aria-label="Google Play — Coming Soon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.609 1.814 13.792 12 3.61 22.186a2.37 2.37 0 0 1-.489-1.454V3.268c0-.544.184-1.044.488-1.454m10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635m3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491M5.864 2.658 16.802 8.99l-2.303 2.303-8.635-8.635" />
+              </svg>
+              <span class="store-badge-copy">
+                <span class="store-badge-label">Coming Soon</span>
+                <span class="store-badge-title">Google Play</span>
+              </span>
+            </div>
+          </div>
+
+          <a class="hero-meta-link" href="support.html">Need help or reading about data privacy? Visit Support &rarr;</a>
+        </div>
+
+        <aside class="manuscript-card" aria-label="Sample classical verse">
+          <div class="manuscript-card-head">
+            <span class="ref-pill">CS Sū. 1.41</span>
+            <span class="script-tag">Devanagari &middot; IAST</span>
+          </div>
+          <p class="verse-deva" lang="sa">
+            हिताहितं सुखं दुःखमायुस्तस्य हिताहितम्।<br />
+            मानं च तच्च यत्रोक्तमायुर्वेदः स उच्यते॥
+          </p>
+          <p class="verse-iast" lang="sa-Latn">
+            hitāhitaṃ sukhaṃ duḥkhamāyustasya hitāhitam |<br />
+            mānaṃ ca tacca yatroktamāyurvedaḥ sa ucyate ||
+          </p>
+          <div class="manuscript-card-foot">
+            <span>Caraka Saṃhitā &middot; Sūtrasthāna</span>
+            <span>Public Domain</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Core Pillars -->
+    <section class="section" aria-labelledby="pillars-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Built for Deep Study</p>
+          <h2 id="pillars-title">Four Pillars of SutraScan</h2>
+          <p class="section-lead">
+            Everything essential for classical reading, search, and revision works with zero internet — in classrooms, libraries, and airplane mode.
+          </p>
+        </div>
+
+        <div class="pillar-grid">
+          <article class="pillar-card">
+            <span class="pillar-index">01 &middot; Offline Corpus</span>
+            <h3>24 Classical Texts Offline</h3>
+            <p>
+              Browse the Bṛhat Trayī (<em>Caraka</em>, <em>Suśruta</em>, <em>Aṣṭāṅga Hṛdaya</em>, <em>Aṣṭāṅga Saṅgraha</em>), Laghu Trayī, <em>Bhela</em>, <em>Kāśyapa</em>, <em>Rasaratna Samuccaya</em> (Ch. 1–18), and 14 Nighaṇṭus with 10 classical commentators. Toggle Devanagari and IAST instantly alongside Monier-Williams (1899) and V.S. Apte (1890) dictionaries.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-index">02 &middot; On-Device Vision</span>
+            <h3>Scan-to-Search Devanagari OCR</h3>
+            <p>
+              Point your camera at a printed Sanskrit verse to locate the exact passage offline using on-device ML Kit Devanagari OCR with Auto-Frame and Share-to-Scan. Images are processed locally on your device and never uploaded.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-index">03 &middot; Comparative Study</span>
+            <h3>Samāna Sūtra Cross-References</h3>
+            <p>
+              Trace verified parallel verses across classical Saṃhitās and Nighaṇṭus in one tap. Pair comparative reading with Padaccheda word-breaking, active-recall Hide/Reveal, and filtered Śloka Recall flashcards.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-index">04 &middot; Optional Add-On <span class="beta-pill">Beta</span></span>
+            <h3>Optional On-Device AyurParam Beta AI</h3>
+            <p>
+              Download the optional AyurParam 2.9B model (<code>llama.rn</code>, Apache 2.0) to generate private on-device verse explanations with zero cloud inference. Strictly optional — never required for any core study flow.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free vs Pro Summary -->
+    <section class="section section--subtle" aria-labelledby="tiers-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Transparent Pricing</p>
+          <h2 id="tiers-title">Free Forever Library. Optional Pro Study Tools.</h2>
+          <p class="section-lead">
+            New installations receive a complimentary <strong>15-day welcome trial</strong> with no payment card required. If you choose not to upgrade, core reading stays free forever and your saved notes remain readable, editable, and deletable.
+          </p>
+        </div>
+
+        <div class="tiers-grid">
+          <div class="tier-panel">
+            <h3>Free Forever</h3>
+            <p class="tier-price-note">No account required &middot; Zero ads</p>
+            <ul class="check-list">
+              <li>All 24 classical texts &amp; 10 commentators offline</li>
+              <li>Devanagari &harr; IAST toggle &amp; multi-script search</li>
+              <li>Direct reference Jump (e.g., <code>CS Su 1.42</code>)</li>
+              <li>1-tap Monier-Williams &amp; Apte Sanskrit dictionary</li>
+              <li>3 free offline Scan-to-Search scans per day</li>
+              <li>15-item Notebook limit with 1 custom folder</li>
+            </ul>
+          </div>
+
+          <div class="tier-panel tier-panel--accent">
+            <h3>SutraScan Pro</h3>
+            <p class="tier-price-note">15-day no-card trial &middot; Reference: ₹99/mo, ₹599/yr, or ₹5,999 Founder&rsquo;s Pass (up to 3 devices)</p>
+            <ul class="check-list">
+              <li>Unlimited offline camera &amp; Share-to-Scan OCR</li>
+              <li>Verified Padaccheda word-breaker &amp; Study Sheet</li>
+              <li>Verified Samāna Sūtra parallel verses</li>
+              <li>Unlimited custom folders, bookmarks &amp; filtered Śloka Recall</li>
+              <li>Heritage themes (Manuscript, Botanical, Royal Indigo) &amp; AMOLED True Black</li>
+              <li>Branded share cards, Classical/APA/Chicago citations &amp; optional Beta AI</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic Disclaimer -->
+    <section class="section" aria-label="Educational and Historical Reference Notice">
+      <div class="container container--narrow">
+        <div class="notice-box">
+          <strong>Educational &amp; Historical Reference Only</strong>
+          <p>
+            SutraScan is an independent educational and historical reference tool crafted by <strong>bjbtlabs</strong> for classical Āyurvedic literature. Texts, dictionary glosses, and optional on-device AI explanations are provided solely for academic study and do not constitute medical advice, diagnosis, or treatment recommendations. Never attempt clinical preparation of classical mineral/metallic or toxicological (<em>Rasaśāstra / Viṣa</em>) formulations or self-medication based on this app. Always consult a qualified healthcare professional or licensed Vaidya for medical decisions.
+          </p>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <img src="assets/emblem-mark.png" alt="" width="22" height="22" />
+          <span>SutraScan</span>
+        </div>
+        <p class="footer-copy">Crafted independently by bjbtlabs &middot; <a href="mailto:bjbtlabs@gmail.com">bjbtlabs@gmail.com</a></p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="support.html">Support</a>
+        <a href="https://utsav2402-techmode.github.io/ayurveda-corpus-data/privacy-policy/">Privacy Policy</a>
+        <a href="https://utsav2402-techmode.github.io/ayurveda-corpus-data/terms/">Terms of Use</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
