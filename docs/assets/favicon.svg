@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="sutrascan-final-center" x1="256" y1="144" x2="256" y2="368" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE11A" />
+      <stop offset="100%" stop-color="#FFB800" />
+    </linearGradient>
+    <linearGradient id="sutrascan-final-inner" x1="256" y1="144" x2="256" y2="368" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF9500" />
+      <stop offset="100%" stop-color="#FF5E00" />
+    </linearGradient>
+    <linearGradient id="sutrascan-final-outer" x1="256" y1="144" x2="256" y2="368" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF4560" />
+      <stop offset="100%" stop-color="#FF1F4B" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="#FFFFFF" />
+  <g transform="translate(256 256) scale(0.9) translate(-256 -264)" style="isolation: isolate;">
+    <path  d="M 256 368 C 194 316, 186 226, 256 144 C 326 226, 318 316, 256 368 Z" fill="url(#sutrascan-final-outer)" opacity="0.88" style="mix-blend-mode: multiply;" transform="rotate(-68 256 368)" />
+    <path  d="M 256 368 C 194 316, 186 226, 256 144 C 326 226, 318 316, 256 368 Z" fill="url(#sutrascan-final-outer)" opacity="0.88" style="mix-blend-mode: multiply;" transform="rotate(68 256 368)" />
+    <path  d="M 256 368 C 194 316, 186 226, 256 144 C 326 226, 318 316, 256 368 Z" fill="url(#sutrascan-final-inner)" opacity="0.88" style="mix-blend-mode: multiply;" transform="rotate(-34 256 368)" />
+    <path  d="M 256 368 C 194 316, 186 226, 256 144 C 326 226, 318 316, 256 368 Z" fill="url(#sutrascan-final-inner)" opacity="0.88" style="mix-blend-mode: multiply;" transform="rotate(34 256 368)" />
+    <path  d="M 256 368 C 194 316, 186 226, 256 144 C 326 226, 318 316, 256 368 Z" fill="url(#sutrascan-final-center)" opacity="0.88" style="mix-blend-mode: multiply;" transform="rotate(0 256 368)" />
+  </g>
+</svg>

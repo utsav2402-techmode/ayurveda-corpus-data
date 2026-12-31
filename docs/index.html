@@ -1,217 +1,530 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SutraScan — Offline Classical Ayurveda Library</title>
-  <meta
-    name="description"
-    content="SutraScan is a distraction-free, 100% offline classical Ayurveda reference library with 24 Saṃhitās &amp; Nighaṇṭus, 10 commentators, Sanskrit dictionaries, and Devanagari OCR."
-  />
-  <meta name="color-scheme" content="light dark" />
-  <link rel="icon" href="assets/emblem-mark.png" type="image/png" />
+  <title>SutraScan — Offline Classical Ayurveda Library for Students &amp; Scholars</title>
+  <meta name="description" content="24 commercial-safe classical Ayurveda texts, 71,845 passages, 23,998 commentaries, 45,766 Samāna Sūtra parallels, Padaccheda word-breaking, and MW+Apte Sanskrit dictionary — 100% offline with zero ads." />
+  <link rel="canonical" href="https://utsav2402-techmode.github.io/ayurveda-corpus-data/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SutraScan — Offline Classical Ayurveda Library" />
+  <meta property="og:description" content="24 classical Saṃhitās &amp; Nighaṇṭus, 71,845 passages, 10 commentators, 45,766 parallels, and offline Sanskrit dictionary. Zero ads, 100% offline." />
+  <meta property="og:url" content="https://utsav2402-techmode.github.io/ayurveda-corpus-data/" />
+  <meta property="og:image" content="https://utsav2402-techmode.github.io/ayurveda-corpus-data/assets/og-banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SutraScan — Offline Classical Ayurveda Library" />
+  <meta name="twitter:description" content="24 classical Ayurveda texts, 71,845 verses, 45,766 parallels, and Padaccheda study tools — 100% offline." />
+  <meta name="twitter:image" content="https://utsav2402-techmode.github.io/ayurveda-corpus-data/assets/og-banner.png" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="./assets/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;700&family=Noto+Serif+Devanagari:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="./assets/sutrascan-site.css" />
+  <script src="./assets/sutrascan-site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "SutraScan",
+        "applicationCategory": "ReferenceApplication",
+        "operatingSystem": "iOS, Android",
+        "description": "100% offline classical Ayurveda library with 24 Saṃhitās & Nighaṇṭus, 71,845 passages, 23,998 commentaries, 45,766 Samāna Sūtra parallels, Padaccheda word-breaking, and MW+Apte Sanskrit dictionary.",
+        "author": {
+          "@type": "Organization",
+          "name": "BJBT Labs",
+          "email": "bjbtlabs@gmail.com"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Forever",
+            "price": "0",
+            "priceCurrency": "INR"
+          },
+          {
+            "@type": "Offer",
+            "name": "SutraScan Pro Monthly Exam Pass",
+            "price": "99",
+            "priceCurrency": "INR"
+          },
+          {
+            "@type": "Offer",
+            "name": "SutraScan Pro Annual Study Pass",
+            "price": "599",
+            "priceCurrency": "INR"
+          },
+          {
+            "@type": "Offer",
+            "name": "SutraScan Pro Founder's Pass",
+            "price": "5999",
+            "priceCurrency": "INR"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does SutraScan really work 100% offline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Once the corpus and Sanskrit dictionary packs are downloaded, reading all 24 classical texts, multi-script search, Padaccheda, Scan-to-Search OCR, parallels, and Śloka Recall work with zero internet connection."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What stays Free Forever versus SutraScan Pro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "All 24 classical texts, 10 commentators, Devanagari/IAST switching, search, Jump, 1-tap Monier-Williams & Apte dictionary lookups, 3 daily offline scans, and a 15-item Digital Śloka Book with 1 custom folder stay free forever. Pro unlocks unlimited OCR scans, Padaccheda study sheet, filtered Śloka Recall, Samāna Sūtra parallels, unlimited folders & notes, academic citations, Heritage themes, AMOLED True Black, and optional on-device AI."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the 15-day welcome trial work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every new installation includes a 15-day SutraScan Pro welcome trial with no card or payment method required. When it ends, the app returns smoothly to the Free Forever tier with zero automatic charges and all saved notes preserved."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many devices can I link with SutraScan Pro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SutraScan Pro supports up to 3 devices on the same account, with optional encrypted cloud backup and sync via Supabase (ap-south-1, Mumbai, India)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account to use SutraScan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Creating an account (Sign in with Apple, Google, or email & password) is 100% optional and only needed if you choose cross-device cloud backup and sync."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I delete my cloud account and study data anytime?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Delete immediately in-app via Settings → Account & Cloud Backup → Delete Account & Cloud Data (including automatic Sign in with Apple token revocation), or request deletion via email at bjbtlabs@gmail.com."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is SutraScan a medical advice or clinical tool?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. SutraScan is strictly an educational and historical reference library for classical Āyurvedic literature. It never provides medical advice, diagnosis, or treatment recommendations."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When will SutraScan launch on Google Play and the App Store?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SutraScan is launching on Google Play and the Apple App Store in 2027. Email bjbtlabs@gmail.com to request Early Access or TestFlight invites."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-link" href="index.html" aria-label="SutraScan Home">
-        <img class="brand-mark" src="assets/emblem-mark.png" alt="" width="34" height="34" />
-        <span class="brand-wordmark">Sutra<span>Scan</span></span>
+      <a class="brand" href="./" aria-label="SutraScan home">
+        <img src="./assets/jyoti-lotus.svg" alt="" width="34" height="34" />
+        <span>SutraScan</span>
       </a>
-      <nav class="site-nav" aria-label="Primary">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="support.html">Support</a>
-        <a href="https://utsav2402-techmode.github.io/ayurveda-corpus-data/privacy-policy/">Privacy Policy</a>
-        <a href="https://utsav2402-techmode.github.io/ayurveda-corpus-data/terms/">Terms of Use</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#corpus">Corpus</a>
+        <a href="#pricing">Pro</a>
+        <a href="./support.html">Support</a>
+        <a class="header-cta" href="mailto:bjbtlabs@gmail.com?subject=SutraScan%20Early%20Access">Get SutraScan</a>
       </nav>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open navigation menu" aria-controls="mobile-drawer">Menu</button>
     </div>
   </header>
 
+  <div class="mobile-drawer" id="mobile-drawer" data-mobile-drawer aria-hidden="true">
+    <div class="mobile-drawer-backdrop" data-menu-backdrop></div>
+    <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+      <div class="mobile-drawer-head">
+        <a class="brand" href="./">
+          <img src="./assets/jyoti-lotus.svg" alt="" width="32" height="32" />
+          <span>SutraScan</span>
+        </a>
+        <button class="mobile-drawer-close" type="button" data-menu-close aria-label="Close navigation menu">Close</button>
+      </div>
+      <div class="mobile-drawer-links">
+        <a href="#features">Features</a>
+        <a href="#corpus">Corpus</a>
+        <a href="#pricing">Pro</a>
+        <a href="./support.html">Support</a>
+        <a href="./privacy-policy/">Privacy Policy</a>
+        <a href="./terms/">Terms of Use</a>
+        <a href="./delete-account/">Delete Account</a>
+      </div>
+      <a class="btn btn-primary mobile-drawer-cta" href="mailto:bjbtlabs@gmail.com?subject=SutraScan%20Early%20Access">Request Early Access</a>
+    </div>
+  </div>
+
   <main id="main">
-    <!-- Hero -->
-    <section class="hero">
+    <!-- Band 1: Hero -->
+    <section class="band-hero" aria-label="SutraScan introduction">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">100% Offline &middot; Zero Ads &middot; Zero Tracking</span>
-          <div class="hero-emblem-row">
-            <img class="hero-emblem" src="assets/emblem-mark.png" alt="SutraScan Jyoti-Lotus emblem" width="56" height="56" />
+          <span class="eyebrow">By BJBT Labs · Offline Classical Ayurveda</span>
+          <h1>Every Classical <span class="accent-word">Saṃhitā</span>, Ready Offline.</h1>
+          <p class="hero-lead">A distraction-free reference and study library for BAMS students, AIAPGET aspirants, Vaidyas, and Sanskrit scholars — with verified word-breaking, cross-treatise parallels, and zero ads.</p>
+          <div class="pill-row">
+            <span class="pill">24 Classical Texts</span>
+            <span class="pill">71,845 Verses</span>
+            <span class="pill">100% Offline</span>
           </div>
-          <h1>Classical Ayurveda, Always at Hand.</h1>
-          <p class="hero-lead">
-            24 Classical Saṃhitās &amp; Nighaṇṭus, 10 commentators, and Monier-Williams &amp; Apte Sanskrit dictionaries — crafted for students, clinicians, and scholars, completely offline.
-          </p>
-
-          <div class="badge-row" aria-label="Store availability">
-            <div class="store-badge" role="status" aria-label="App Store — Coming Soon">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.82 1.14-1.97 1.01-3.12-.98.04-2.18.65-2.88 1.47-.63.73-1.18 1.9-1.03 3.03 1.1.08 2.22-.56 2.9-1.38" />
-              </svg>
-              <span class="store-badge-copy">
-                <span class="store-badge-label">Coming Soon</span>
-                <span class="store-badge-title">App Store</span>
-              </span>
-            </div>
-
-            <div class="store-badge" role="status" aria-label="Google Play — Coming Soon">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M3.609 1.814 13.792 12 3.61 22.186a2.37 2.37 0 0 1-.489-1.454V3.268c0-.544.184-1.044.488-1.454m10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635m3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491M5.864 2.658 16.802 8.99l-2.303 2.303-8.635-8.635" />
-              </svg>
-              <span class="store-badge-copy">
-                <span class="store-badge-label">Coming Soon</span>
-                <span class="store-badge-title">Google Play</span>
-              </span>
-            </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:bjbtlabs@gmail.com?subject=SutraScan%20Early%20Access">Request Early Access / TestFlight</a>
+            <a class="btn btn-secondary" href="#features">Explore Features</a>
           </div>
-
-          <a class="hero-meta-link" href="support.html">Need help or reading about data privacy? Visit Support &rarr;</a>
+          <p class="hero-launch-note"><span class="pill pill-launch">Google Play &amp; App Store — Launching 2027</span></p>
         </div>
-
-        <aside class="manuscript-card" aria-label="Sample classical verse">
-          <div class="manuscript-card-head">
-            <span class="ref-pill">CS Sū. 1.41</span>
-            <span class="script-tag">Devanagari &middot; IAST</span>
+        <div class="hero-visual">
+          <div class="phone-frame">
+            <img src="./assets/screens/screen-library.webp" alt="SutraScan library home screen showing 24 classical Ayurveda texts in Ivory Saffron theme" width="520" height="1130" fetchpriority="high" />
           </div>
-          <p class="verse-deva" lang="sa">
-            हिताहितं सुखं दुःखमायुस्तस्य हिताहितम्।<br />
-            मानं च तच्च यत्रोक्तमायुर्वेदः स उच्यते॥
-          </p>
-          <p class="verse-iast" lang="sa-Latn">
-            hitāhitaṃ sukhaṃ duḥkhamāyustasya hitāhitam |<br />
-            mānaṃ ca tacca yatroktamāyurvedaḥ sa ucyate ||
-          </p>
-          <div class="manuscript-card-foot">
-            <span>Caraka Saṃhitā &middot; Sūtrasthāna</span>
-            <span>Public Domain</span>
-          </div>
-        </aside>
+        </div>
       </div>
     </section>
 
-    <!-- Core Pillars -->
-    <section class="section" aria-labelledby="pillars-title">
+    <!-- Band 2: Empathy Bridge -->
+    <section class="band" aria-label="Built for focused study">
+      <div class="container split-2">
+        <div>
+          <span class="eyebrow">Why We Built SutraScan</span>
+          <h2>Study Classical Texts Without <span class="accent-word">Clutter</span> or Guesswork.</h2>
+        </div>
+        <div>
+          <p>Preparing for BAMS exams, AIAPGET revision, or textual research often means juggling heavy printed volumes, ad-filled PDFs, broken Devanagari fonts, and slow online dictionaries.</p>
+          <p>SutraScan puts the complete commercial-safe classical corpus in your pocket — crisp Devanagari and IAST side by side, instant offline search even in airplane mode, and verified open-access scholarship kept free for every learner.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 3: 4-Step Study Path -->
+    <section class="band band-alt" id="features" aria-label="Four-step study path">
       <div class="container">
-        <div class="section-header">
-          <p class="section-eyebrow">Built for Deep Study</p>
-          <h2 id="pillars-title">Four Pillars of SutraScan</h2>
-          <p class="section-lead">
-            Everything essential for classical reading, search, and revision works with zero internet — in classrooms, libraries, and airplane mode.
-          </p>
+        <div class="section-head">
+          <span class="eyebrow">The 4-Step Study Path</span>
+          <h2>From Printed Verse to <span class="accent-word">Confident Recall</span>.</h2>
+          <p>Designed around how Āyurveda students actually read, verify, break compounds, and revise classical ślokas.</p>
         </div>
-
-        <div class="pillar-grid">
-          <article class="pillar-card">
-            <span class="pillar-index">01 &middot; Offline Corpus</span>
-            <h3>24 Classical Texts Offline</h3>
-            <p>
-              Browse the Bṛhat Trayī (<em>Caraka</em>, <em>Suśruta</em>, <em>Aṣṭāṅga Hṛdaya</em>, <em>Aṣṭāṅga Saṅgraha</em>), Laghu Trayī, <em>Bhela</em>, <em>Kāśyapa</em>, <em>Rasaratna Samuccaya</em> (Ch. 1–18), and 14 Nighaṇṭus with 10 classical commentators. Toggle Devanagari and IAST instantly alongside Monier-Williams (1899) and V.S. Apte (1890) dictionaries.
-            </p>
+        <div class="grid-4">
+          <article class="step-card">
+            <div class="step-num">01</div>
+            <h3>Offline Match-First Scan-to-Search</h3>
+            <p>Point your camera at any printed Devanagari verse or share an image — on-device ML Kit OCR jumps straight to the matching canonical passage with zero upload.</p>
           </article>
-
-          <article class="pillar-card">
-            <span class="pillar-index">02 &middot; On-Device Vision</span>
-            <h3>Scan-to-Search Devanagari OCR</h3>
-            <p>
-              Point your camera at a printed Sanskrit verse to locate the exact passage offline using on-device ML Kit Devanagari OCR with Auto-Frame and Share-to-Scan. Images are processed locally on your device and never uploaded.
-            </p>
+          <article class="step-card">
+            <div class="step-num">02</div>
+            <h3>1-Tap Padaccheda (पदच्छेद) &amp; Lexicon</h3>
+            <p>Break complex compounds across 71,845 verified Padaccheda rows and tap any word for instant offline Monier-Williams &amp; Apte dictionary glosses.</p>
           </article>
-
-          <article class="pillar-card">
-            <span class="pillar-index">03 &middot; Comparative Study</span>
-            <h3>Samāna Sūtra Cross-References</h3>
-            <p>
-              Trace verified parallel verses across classical Saṃhitās and Nighaṇṭus in one tap. Pair comparative reading with Padaccheda word-breaking, active-recall Hide/Reveal, and filtered Śloka Recall flashcards.
-            </p>
+          <article class="step-card">
+            <div class="step-num">03</div>
+            <h3>45,766 Samāna Sūtra Parallels</h3>
+            <p>Trace verified cross-treatise parallels across Saṃhitās and Nighaṇṭus in one tap to compare classical wording and commentary perspectives.</p>
           </article>
-
-          <article class="pillar-card">
-            <span class="pillar-index">04 &middot; Optional Add-On <span class="beta-pill">Beta</span></span>
-            <h3>Optional On-Device AyurParam Beta AI</h3>
-            <p>
-              Download the optional AyurParam 2.9B model (<code>llama.rn</code>, Apache 2.0) to generate private on-device verse explanations with zero cloud inference. Strictly optional — never required for any core study flow.
-            </p>
+          <article class="step-card">
+            <div class="step-num">04</div>
+            <h3>Śloka Recall &amp; 108 Daily Sūtras</h3>
+            <p>Drill All Ślokas or saved folders using Key Terms, Half-Verse, and Exam Recall modes — anchored by 108 Curated Daily Sūtras for steady revision.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Free vs Pro Summary -->
-    <section class="section section--subtle" aria-labelledby="tiers-title">
+    <!-- Band 4: Corpus & Craft Proof Grid -->
+    <section class="band" id="corpus" aria-label="Verified corpus statistics">
       <div class="container">
-        <div class="section-header">
-          <p class="section-eyebrow">Transparent Pricing</p>
-          <h2 id="tiers-title">Free Forever Library. Optional Pro Study Tools.</h2>
-          <p class="section-lead">
-            New installations receive a complimentary <strong>15-day welcome trial</strong> with no payment card required. If you choose not to upgrade, core reading stays free forever and your saved notes remain readable, editable, and deletable.
-          </p>
+        <div class="section-head">
+          <span class="eyebrow">Wave 4 · v2.6 Open Corpus</span>
+          <h2>Scholarly Depth, <span class="accent-word">Verified</span> Down to the Checksum.</h2>
+          <p>Built exclusively from commercial-safe CC BY-SA 4.0 and pre-1960 Public Domain editions — zero Non-Commercial (NC) sources excluded from distribution.</p>
         </div>
-
-        <div class="tiers-grid">
-          <div class="tier-panel">
-            <h3>Free Forever</h3>
-            <p class="tier-price-note">No account required &middot; Zero ads</p>
-            <ul class="check-list">
-              <li>All 24 classical texts &amp; 10 commentators offline</li>
-              <li>Devanagari &harr; IAST toggle &amp; multi-script search</li>
-              <li>Direct reference Jump (e.g., <code>CS Su 1.42</code>)</li>
-              <li>1-tap Monier-Williams &amp; Apte Sanskrit dictionary</li>
-              <li>3 free offline Scan-to-Search scans per day</li>
-              <li>15-item Notebook limit with 1 custom folder</li>
-            </ul>
+        <div class="grid-3">
+          <div class="stat-card">
+            <div class="stat-value">24</div>
+            <div class="stat-label">Commercial-Safe Texts</div>
+            <div class="stat-sub">Bṛhat Trayī, Laghu Trayī, Bhela, Kāśyapa, Rasaratna Samuccaya (Ch. 1–18), and 14 Nighaṇṭus</div>
           </div>
-
-          <div class="tier-panel tier-panel--accent">
-            <h3>SutraScan Pro</h3>
-            <p class="tier-price-note">15-day no-card trial &middot; Reference: ₹99/mo, ₹599/yr, or ₹5,999 Founder&rsquo;s Pass (up to 3 devices)</p>
-            <ul class="check-list">
-              <li>Unlimited offline camera &amp; Share-to-Scan OCR</li>
-              <li>Verified Padaccheda word-breaker &amp; Study Sheet</li>
-              <li>Verified Samāna Sūtra parallel verses</li>
-              <li>Unlimited custom folders, bookmarks &amp; filtered Śloka Recall</li>
-              <li>Heritage themes (Manuscript, Botanical, Royal Indigo) &amp; AMOLED True Black</li>
-              <li>Branded share cards, Classical/APA/Chicago citations &amp; optional Beta AI</li>
-            </ul>
+          <div class="stat-card">
+            <div class="stat-value">71,845</div>
+            <div class="stat-label">Canonical Passages</div>
+            <div class="stat-sub">69 sthānas, 1,194 chapters, 11,367 pāṭhāntara notes, and 71,845 Padaccheda rows</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">23,998</div>
+            <div class="stat-label">Classical Commentaries</div>
+            <div class="stat-sub">10 commentators including Āḍhamalla’s Dīpikā, Gūḍhārthadīpikā &amp; Bhānumatī</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">45,766</div>
+            <div class="stat-label">Samāna Sūtra Parallels</div>
+            <div class="stat-sub">Wave 4 v2.6 directed cross-treatise verse parallel links for comparative study</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">321,407</div>
+            <div class="stat-label">Dictionary Entries</div>
+            <div class="stat-sub">211,184 unique headwords from Monier-Williams (1899) &amp; V.S. Apte (1890)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">0 Ads</div>
+            <div class="stat-label">0 Internet Required</div>
+            <div class="stat-sub">No ad SDKs, no trackers, no third-party data selling — works fully in airplane mode</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Academic Disclaimer -->
-    <section class="section" aria-label="Educational and Historical Reference Notice">
-      <div class="container container--narrow">
-        <div class="notice-box">
-          <strong>Educational &amp; Historical Reference Only</strong>
-          <p>
-            SutraScan is an independent educational and historical reference tool crafted by <strong>bjbtlabs</strong> for classical Āyurvedic literature. Texts, dictionary glosses, and optional on-device AI explanations are provided solely for academic study and do not constitute medical advice, diagnosis, or treatment recommendations. Never attempt clinical preparation of classical mineral/metallic or toxicological (<em>Rasaśāstra / Viṣa</em>) formulations or self-medication based on this app. Always consult a qualified healthcare professional or licensed Vaidya for medical decisions.
-          </p>
+    <!-- Band 5: Inside SutraScan Preview Strip -->
+    <section class="band band-alt" aria-label="Inside SutraScan app previews">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Inside SutraScan</span>
+          <h2>Crafted for <span class="accent-word">Quiet, Focused</span> Reading.</h2>
+          <p>Explore the Reader, Padaccheda study sheet, offline Scan-to-Search, and Śloka Recall workflows.</p>
+        </div>
+        <div class="grid-4">
+          <figure class="screen-card" style="margin: 0;">
+            <img src="./assets/screens/screen-reader.webp" alt="SutraScan classical reader showing Devanagari and IAST verse with commentary tabs" width="520" height="1130" loading="lazy" />
+            <figcaption class="screen-caption">
+              <strong>Reader &amp; Ṭīkās</strong>
+              <span>Mūla &amp; 10 commentators side by side</span>
+            </figcaption>
+          </figure>
+          <figure class="screen-card" style="margin: 0;">
+            <img src="./assets/screens/screen-padaccheda.webp" alt="SutraScan Padaccheda word-breaking sheet with Sanskrit dictionary meanings" width="520" height="1130" loading="lazy" />
+            <figcaption class="screen-caption">
+              <strong>Padaccheda (पदच्छेद)</strong>
+              <span>Word breakdown &amp; 1-tap glosses</span>
+            </figcaption>
+          </figure>
+          <figure class="screen-card" style="margin: 0;">
+            <img src="./assets/screens/screen-scan.webp" alt="SutraScan offline camera Scan-to-Search matching a public-domain Devanagari verse" width="520" height="1130" loading="lazy" />
+            <figcaption class="screen-caption">
+              <strong>Scan-to-Search</strong>
+              <span>100% on-device Devanagari OCR</span>
+            </figcaption>
+          </figure>
+          <figure class="screen-card" style="margin: 0;">
+            <img src="./assets/screens/screen-recall.webp" alt="SutraScan Śloka Recall flashcard practice screen" width="520" height="1130" loading="lazy" />
+            <figcaption class="screen-caption">
+              <strong>Śloka Recall</strong>
+              <span>Key Terms · Half-Verse · Exam Recall</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 6: Transparent Free vs SutraScan Pro -->
+    <section class="band" id="pricing" aria-label="Pricing and Free Forever tier">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Fair, Transparent Pricing</span>
+          <h2>Free Forever Library. Optional <span class="accent-word">Pro</span> Study Suite.</h2>
+          <p>Every new install begins with a <strong>15-day welcome trial</strong> of SutraScan Pro — no payment card required, zero auto-charge when it ends.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>Monthly Exam Pass</h3>
+            <div class="price-amount">₹99 <span>/ month</span></div>
+            <p>Flexible access for focused semester exams and AIAPGET revision.</p>
+            <ul class="price-list">
+              <li>All SutraScan Pro study tools</li>
+              <li>Up to 3 devices on one account</li>
+              <li>Cancel anytime via App Store or Google Play</li>
+            </ul>
+          </article>
+
+          <article class="price-card price-card-featured">
+            <span class="price-badge">Default · Save 50%</span>
+            <h3>Annual Study Pass</h3>
+            <div class="price-amount">₹599 <span>/ year</span></div>
+            <p>Best value for year-round BAMS, PG, and classical research study (≈ ₹50/mo).</p>
+            <ul class="price-list">
+              <li>Unlimited offline OCR &amp; Share-to-Scan</li>
+              <li>Padaccheda sheet, Śloka Recall &amp; 45,766 parallels</li>
+              <li>Heritage themes, AMOLED True Black &amp; 3-device sync</li>
+            </ul>
+          </article>
+
+          <article class="price-card">
+            <span class="price-badge">Prestige Patron</span>
+            <h3>Founder’s Pass</h3>
+            <div class="price-amount">₹5,999 <span>once</span></div>
+            <p>One-time lifetime unlock — never renews, never auto-charges.</p>
+            <ul class="price-list">
+              <li>All current &amp; future Pro features and corpus updates</li>
+              <li>Up to 3 devices on one account</li>
+              <li>Direct developer support &amp; priority feature input</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="free-strip">
+          <h3>Always Free Forever — No Account Required</h3>
+          <p>Read all <strong>24 classical texts</strong> &amp; <strong>10 commentators</strong>, switch Devanagari ↔ IAST, search in any script, jump by citation, look up words in Monier-Williams &amp; Apte (1-tap Reader lookup), enjoy <strong>3 offline scans/day</strong>, save up to <strong>15 bookmarks/notes</strong> in 1 custom Digital Śloka Book folder, and copy plain-text verses with Ivory Saffron Light &amp; Dark themes. Optional Tip Jar contributions support ongoing proofreading without gating any feature.</p>
+        </div>
+        <p class="pricing-footnote">Reference INR pricing shown; final localized pricing is displayed in the Apple App Store or Google Play at checkout. Existing bookmarks and notes always remain readable, editable, exportable, and deletable.</p>
+      </div>
+    </section>
+
+    <!-- Band 7: Built by BJBT Labs -->
+    <section class="band band-alt" aria-label="About BJBT Labs and trust guarantees">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Built by BJBT Labs</span>
+          <h2>Independent Craft, <span class="accent-word">Open-Access</span> Integrity.</h2>
+          <p>SutraScan is built independently by BJBT Labs as a respectful, modern home for classical Āyurvedic scholarship — funded directly by learners and patrons rather than ads or data brokerage.</p>
+        </div>
+        <div class="grid-4">
+          <article class="card card-compact">
+            <h3>100% Offline-First</h3>
+            <p>Download once, study anywhere — hostels, libraries, clinics, or airplane mode. Optional beta AyurParam 2.9B AI runs locally on-device too.</p>
+          </article>
+          <article class="card card-compact">
+            <h3>CC BY-SA 4.0 Open Corpus</h3>
+            <p>All distributed texts and dictionaries come from CC BY-SA 4.0 and pre-1960 Public Domain editions with full source attribution.</p>
+          </article>
+          <article class="card card-compact">
+            <h3>Optional Encrypted Sync</h3>
+            <p>Sign in with Apple, Google, or email &amp; password only if you want backup across up to 3 devices via Supabase (<code>ap-south-1</code>, Mumbai).</p>
+          </article>
+          <article class="card card-compact">
+            <h3>Zero Ads · Privacy-First</h3>
+            <p>Zero advertising SDKs, zero tracking pixels, zero data selling. Instant in-app account deletion with Apple token revocation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 8: 8-Item Native <details> FAQ -->
+    <section class="band" id="faq" aria-label="Frequently asked questions">
+      <div class="container-narrow">
+        <div class="section-head section-head-center">
+          <span class="eyebrow">Common Questions</span>
+          <h2>Frequently Asked <span class="accent-word">Questions</span></h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Does SutraScan really work 100% offline?</summary>
+            <div class="faq-answer"><p>Yes. Once the corpus and Sanskrit dictionary packs are downloaded, reading all 24 classical texts, multi-script search, Padaccheda (पदच्छेद), Scan-to-Search OCR, 45,766 Samāna Sūtra parallels, and Śloka Recall work with zero internet connection.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What stays Free Forever versus SutraScan Pro?</summary>
+            <div class="faq-answer"><p>All 24 classical texts, 10 commentators, Devanagari/IAST switching, search, Jump, 1-tap Monier-Williams &amp; Apte dictionary lookups, 3 daily offline scans, and a 15-item Digital Śloka Book with 1 custom folder stay free forever. Pro unlocks unlimited OCR scans, the Padaccheda study sheet, filtered Śloka Recall, Samāna Sūtra parallels, unlimited folders &amp; notes, academic citations, Heritage themes, AMOLED True Black, and optional on-device AyurParam 2.9B AI.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How does the 15-day welcome trial work?</summary>
+            <div class="faq-answer"><p>Every new installation includes a 15-day SutraScan Pro welcome trial with no card or payment method required. When it ends, the app returns smoothly to the Free Forever tier with zero automatic charges and all saved notes preserved.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How many devices can I link with SutraScan Pro?</summary>
+            <div class="faq-answer"><p>SutraScan Pro supports up to 3 devices on the same account, with optional encrypted cloud backup and sync via Supabase (<code>ap-south-1</code>, Mumbai, India).</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Do I need an account to use SutraScan?</summary>
+            <div class="faq-answer"><p>No. Creating an account (Sign in with Apple, Google, or email &amp; password) is 100% optional and only needed if you choose cross-device cloud backup and sync.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I delete my cloud account and study data anytime?</summary>
+            <div class="faq-answer"><p>Yes. Delete immediately in-app via <strong>Settings → Account &amp; Cloud Backup → Delete Account &amp; Cloud Data</strong> (including automatic Sign in with Apple token revocation), or request deletion via email at <a href="mailto:bjbtlabs@gmail.com">bjbtlabs@gmail.com</a>. See our <a href="./delete-account/">Account Deletion page</a>.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Is SutraScan a medical advice or clinical tool?</summary>
+            <div class="faq-answer"><p>No. SutraScan is strictly an educational and historical reference library for classical Āyurvedic literature. It never provides medical advice, diagnosis, or treatment recommendations. Never attempt preparation of historical <em>Rasaśāstra</em> / <em>Viṣa</em> formulations or self-medication based on the app.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>When will SutraScan launch on Google Play and the App Store?</summary>
+            <div class="faq-answer"><p>SutraScan is launching on Google Play and the Apple App Store in 2027. Email <a href="mailto:bjbtlabs@gmail.com?subject=SutraScan%20Early%20Access">bjbtlabs@gmail.com</a> to request Early Access or TestFlight invites.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 9: Closing CTA Band -->
+    <section class="band-dark" aria-label="Get early access">
+      <div class="container">
+        <div class="cta-box">
+          <span class="eyebrow">Launching 2027 · iOS &amp; Android</span>
+          <h2>Carry the Classical Library Everywhere You Study.</h2>
+          <p>Join early testers ahead of our 2027 Google Play and App Store launch. Zero ads, zero tracking, and open-access scholarship always free for every student and Vaidya.</p>
+          <div class="hero-actions">
+            <a class="btn btn-inverse" href="mailto:bjbtlabs@gmail.com?subject=SutraScan%20Early%20Access">Request Early Access / TestFlight</a>
+            <a class="btn btn-secondary" href="./support.html">Visit Support Hub</a>
+          </div>
+          <p class="cta-disclaimer">Educational &amp; Historical Reference Disclaimer: SutraScan is an independent educational reference library for classical Āyurvedic literature. It does not provide medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional or licensed Vaidya.</p>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <div class="footer-brand-row">
-          <img src="assets/emblem-mark.png" alt="" width="22" height="22" />
-          <span>SutraScan</span>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="footer-brand" href="./">
+            <img src="./assets/jyoti-lotus.svg" alt="" width="32" height="32" />
+            <span>SutraScan</span>
+          </a>
+          <p class="footer-blurb">Offline classical Ayurveda library crafted by BJBT Labs — zero ads, zero tracking, built for students, Vaidyas, and scholars.</p>
+          <p class="footer-blurb"><a href="mailto:bjbtlabs@gmail.com" style="color: var(--footer-label);">bjbtlabs@gmail.com</a></p>
         </div>
-        <p class="footer-copy">Crafted independently by bjbtlabs &middot; <a href="mailto:bjbtlabs@gmail.com">bjbtlabs@gmail.com</a></p>
+        <div class="footer-col">
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="./">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#corpus">Corpus (v2.6)</a></li>
+            <li><a href="#pricing">Free vs. Pro</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Legal &amp; Safety</h2>
+          <ul>
+            <li><a href="./privacy-policy/">Privacy Policy</a></li>
+            <li><a href="./terms/">Terms of Use</a></li>
+            <li><a href="./delete-account/">Account Deletion</a></li>
+            <li><a href="./support.html">Support Hub</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Open Data &amp; Access</h2>
+          <ul>
+            <li><a href="https://github.com/utsav2402-techmode/ayurveda-corpus-data/blob/main/LICENSE-CC-BY-SA-4.0.md">CC BY-SA 4.0 License</a></li>
+            <li><a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons 4.0</a></li>
+            <li><a href="mailto:bjbtlabs@gmail.com?subject=SutraScan%20Early%20Access">Early Access / TestFlight</a></li>
+          </ul>
+        </div>
       </div>
-      <nav class="footer-links" aria-label="Footer">
-        <a href="index.html">Home</a>
-        <a href="support.html">Support</a>
-        <a href="https://utsav2402-techmode.github.io/ayurveda-corpus-data/privacy-policy/">Privacy Policy</a>
-        <a href="https://utsav2402-techmode.github.io/ayurveda-corpus-data/terms/">Terms of Use</a>
-      </nav>
+      <div class="footer-bottom">
+        <span>&copy; 2026 BJBT Labs &middot; SutraScan (<code>com.bjbt.sutrascan</code>) &middot; Educational &amp; historical reference only — not medical advice.</span>
+      </div>
     </div>
   </footer>
 </body>
