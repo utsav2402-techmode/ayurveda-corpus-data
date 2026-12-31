@@ -85,17 +85,27 @@
           <strong>Application:</strong> SutraScan (<code>com.bjbt.sutrascan</code>, iOS &amp; Android)<br />
           <strong>Developer &amp; Grievance Contact:</strong> BJBT Labs (<a href="mailto:bjbtlabs@gmail.com">bjbtlabs@gmail.com</a>)
         </p>
+        <nav class="toc-nav" aria-label="On this page" data-toc-spy>
+          <a class="toc-pill" href="#sec-overview">1. Overview</a>
+          <a class="toc-pill" href="#sec-local">2. Local Data</a>
+          <a class="toc-pill" href="#sec-cloud">3. Cloud Sync</a>
+          <a class="toc-pill" href="#account-deletion">4. Deletion</a>
+          <a class="toc-pill" href="#sec-network">5. Third Parties</a>
+          <a class="toc-pill" href="#sec-permissions">6. Permissions</a>
+          <a class="toc-pill" href="#sec-disclaimer">8. Disclaimer</a>
+          <a class="toc-pill" href="#sec-attributions">9. Licenses</a>
+        </nav>
       </div>
     </section>
 
     <section class="doc-body">
       <div class="container-narrow">
-        <div class="doc-card">
-          <h2>1. Overview &amp; Offline-First Architecture</h2>
+        <div class="doc-card" data-reveal="fast">
+          <h2 id="sec-overview">1. Overview &amp; Offline-First Architecture</h2>
           <p>SutraScan is an <strong>offline-first classical Ayurveda reference and study application</strong> on iOS and Android. Signing in (with <strong>Sign in with Apple</strong> on iOS, <strong>Native Google Sign-In</strong>, or <strong>email &amp; password</strong>) is <strong>100% optional</strong> — all core offline reading, search, dictionary, and scan features work without an account. We include <strong>zero advertising SDKs</strong> and do <strong>not</strong> sell or share personal data with third parties.</p>
           <p>All core study features — reading 24 classical texts, multi-script search, 45,766 Samāna Sūtra parallel verses, Sanskrit dictionary lookups, <strong>Padaccheda (पदच्छेद)</strong> word breaking, camera/image OCR scanning, Digital Śloka Book notebooks, Śloka Recall, and optional on-device AI explanations — execute <strong>strictly locally on your device</strong>.</p>
 
-          <h2>2. Data Stored &amp; Processed Locally on Your Device</h2>
+          <h2 id="sec-local">2. Data Stored &amp; Processed Locally on Your Device</h2>
           <ul>
             <li><strong>Study Data (<code>user_data.db</code> &amp; Local Preferences):</strong> Bookmarks, personal notes, recent jumps, recent dictionary lookups, cached on-device AI explanations, and theme/script preferences remain strictly on your device unless you explicitly enable Optional Cloud Account &amp; Sync (Section 3). Authentication session tokens (when signed in) are stored using encrypted platform storage (<strong>iOS Keychain / Android Keystore</strong>). Android system cloud auto-backup is disabled so local study data is not copied to external backups without your action.</li>
             <li><strong>Camera &amp; Photo Picker (Scan-to-Search &amp; Share-to-Scan):</strong> When you scan a printed verse, select an image through the system Photo Picker on iOS or Android, or share a screenshot to SutraScan, text recognition runs <strong>100% on-device</strong> using Google ML Kit Devanagari Text Recognition. Temporary downscaled/cropped images are deleted immediately after OCR and are never uploaded or shared.</li>
@@ -103,7 +113,7 @@
             <li><strong>One-Tap Local Data Erasure:</strong> You can delete all locally stored study data (bookmarks, notes, recent jumps, dictionary history, and AI cache) at any time via <strong>Settings → More &amp; Advanced → Erase All Local Study Data</strong>, or by uninstalling SutraScan.</li>
           </ul>
 
-          <h2>3. Optional Cloud Account &amp; Sync</h2>
+          <h2 id="sec-cloud">3. Optional Cloud Account &amp; Sync</h2>
           <p>Signing in (with <strong>Sign in with Apple</strong> on iOS, <strong>Google Sign-In</strong>, or <strong>email &amp; password</strong>) is <strong>100% optional</strong>. All core offline reading, search, dictionary, and scan features remain fully usable without creating an account or signing in.</p>
           <p>If you choose to sign in to back up and sync your study data across up to 3 devices, SutraScan stores the following data on <strong>Supabase (<code>ap-south-1</code>, Mumbai, India)</strong>:</p>
           <ul>
@@ -122,7 +132,7 @@
             <p><strong>Retention After Deletion:</strong> After deletion is completed, <strong>zero personal or study data is retained</strong> on SutraScan or Supabase servers, and SutraScan maintains zero ad-tracking profiles. Only legally required billing and transaction records held by Apple App Store, Google Play, or RevenueCat remain with those payment providers (which BJBT Labs cannot delete directly). Deleting your account does <strong>not</strong> automatically cancel an active store subscription.</p>
           </section>
 
-          <h2>5. Network Requests &amp; Third-Party Services</h2>
+          <h2 id="sec-network">5. Network Requests &amp; Third-Party Services</h2>
           <p>SutraScan contains <strong>no third-party advertising SDKs, no ad trackers, and no behavioral analytics</strong>. Internet access is used solely for explicit, user-initiated actions:</p>
           <ul>
             <li><strong>Optional Cloud Sync (Supabase, <code>ap-south-1</code>):</strong> When you choose to sign in (with Apple, Google, or email &amp; password), SutraScan connects over HTTPS/TLS to Supabase (Mumbai, India) strictly to authenticate your account, revoke tokens on deletion, and sync <code>user_bookmarks</code>, <code>user_notes</code>, and <code>user_state</code> as described in Section 3.</li>
@@ -131,7 +141,7 @@
             <li><strong>Support &amp; Feature Requests:</strong> Tapping <strong>Request a Feature</strong>, <strong>Contact Developer</strong>, or sending an AI issue report opens your own email client (<code>mailto:bjbtlabs@gmail.com</code>) with basic non-personal diagnostics (app version, OS, corpus version, device model). Nothing is transmitted unless you explicitly press Send.</li>
           </ul>
 
-          <h2>6. Permissions Used (iOS &amp; Android)</h2>
+          <h2 id="sec-permissions">6. Permissions Used (iOS &amp; Android)</h2>
           <ul>
             <li><strong>Camera:</strong> Used only when you open Scan-to-Search to capture printed verses for on-device OCR.</li>
             <li><strong>Photo Picker / Share Receiver:</strong> Used only when you pick or share an image/text for on-device OCR. SutraScan uses the system Photo Picker on iOS and Android and does not request broad media-library read access.</li>
@@ -141,8 +151,8 @@
           <h2>7. Children’s Privacy &amp; Audience</h2>
           <p>SutraScan is an academic reference tool intended for students, scholars, and practitioners (App Store recommended rating <strong>12+</strong> / general academic audience). We do not knowingly collect personal information from children under 13 (or the applicable age of digital consent in your jurisdiction).</p>
 
-          <h2>8. Educational &amp; Medical Disclaimer</h2>
-          <div class="callout">
+          <h2 id="sec-disclaimer">8. Educational &amp; Medical Disclaimer</h2>
+          <div class="callout" data-reveal="fast">
             <strong>SutraScan is strictly an academic, historical, and educational reference tool for studying classical Ayurvedic literature.</strong>
             <ul>
               <li><strong>Not Medical Advice:</strong> Nothing in SutraScan — including classical Sanskrit verses, dictionary entries, parallel verse mappings, or experimental on-device AI explanations — constitutes medical advice, clinical diagnosis, prescription guidance, or treatment recommendations.</li>
@@ -151,7 +161,7 @@
             </ul>
           </div>
 
-          <h2>9. Open-Source &amp; Open-Data Attributions</h2>
+          <h2 id="sec-attributions">9. Open-Source &amp; Open-Data Attributions</h2>
           <ul>
             <li><strong>Sanskrit Dictionary (CC BY-SA 4.0):</strong> Derived from the Cologne Digital Sanskrit Lexicon (<em>Monier-Williams</em> 1899 &amp; <em>V.S. Apte</em> 1890, <code>dict-v2026.12.15</code> — 321,407 entries / 211,184 unique headwords, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</li>
             <li><strong>Classical Corpus (Wave 4 <code>v2.6</code>, CC BY-SA 4.0):</strong> 24 commercial-safe texts (Wave 1: 19 texts, including 14 Nighaṇṭus; Wave 2: <em>Śārṅgadhara Saṃhitā</em>, <em>Bhāvaprakāśa Saṃhitā</em>, <em>Bhela Saṃhitā</em>, and <em>Rasaratna Samuccaya Ch. 1–18</em>; Wave 3: <em>Kāśyapa Saṃhitā</em>) — 71,845 passages, 45,766 directed <code>verse_parallels</code>, 71,845 Padaccheda rows, 108 Curated Daily Sūtras, 0 Non-Commercial (NC) licenses (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</li>
@@ -171,7 +181,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid">
+      <div class="footer-grid" data-stagger="fast">
         <div>
           <a class="footer-brand" href="../">
             <img src="../assets/jyoti-lotus.svg" alt="" width="32" height="32" />

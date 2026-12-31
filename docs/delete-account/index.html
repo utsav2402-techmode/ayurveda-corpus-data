@@ -85,15 +85,22 @@
           <strong>Application:</strong> SutraScan / SutraScan Pro (<code>com.bjbt.sutrascan</code>, iOS &amp; Android)<br />
           <strong>Publisher &amp; Support:</strong> BJBT Labs (<a href="mailto:bjbtlabs@gmail.com">bjbtlabs@gmail.com</a>)
         </p>
+        <nav class="toc-nav" aria-label="On this page" data-toc-spy>
+          <a class="toc-pill" href="#del-inapp">Option 1: In-App</a>
+          <a class="toc-pill" href="#del-email">Option 2: Email</a>
+          <a class="toc-pill" href="#del-deleted">Data Deleted</a>
+          <a class="toc-pill" href="#del-local">Local Data</a>
+          <a class="toc-pill" href="#del-retained">Data Retained</a>
+        </nav>
       </div>
     </section>
 
     <section class="doc-body">
       <div class="container-narrow">
-        <div class="doc-card">
+        <div class="doc-card" data-reveal="fast">
           <p>Creating an account in <strong>SutraScan</strong> (via <strong>Sign in with Apple</strong> on iOS, <strong>Google Sign-In</strong>, or <strong>email &amp; password</strong>) is <strong>100% optional</strong>. If you have signed in for cloud backup and sync across up to 3 devices, you can permanently delete your SutraScan account and all associated cloud-synced study data at any time using either option below.</p>
 
-          <h2>Option 1: Delete Directly Inside the SutraScan App (Immediate)</h2>
+          <h2 id="del-inapp">Option 1: Delete Directly Inside the SutraScan App (Immediate)</h2>
           <ol>
             <li>Open <strong>SutraScan</strong> on your iOS or Android device while connected to the internet.</li>
             <li>Go to <strong>Settings → Account &amp; Cloud Backup</strong>.</li>
@@ -103,7 +110,7 @@
           </ol>
           <p><strong>What happens immediately:</strong> An active internet connection is required. SutraScan invokes the fail-closed Supabase Edge Function <strong><code>delete-account</code></strong> (hosted in <strong><code>ap-south-1</code>, Mumbai, India</strong>), which performs automatic <strong>Sign in with Apple token revocation</strong> for Apple-linked accounts (Apple App Store Guideline 5.1.1(v)), runs the atomic <code>delete_my_account()</code> RPC to permanently erase your authentication record and cloud study rows, unlinks the RevenueCat user identifier, and clears your local sign-in session.</p>
 
-          <h2>Option 2: Request Deletion Without the App (Email)</h2>
+          <h2 id="del-email">Option 2: Request Deletion Without the App (Email)</h2>
           <p>If you have uninstalled SutraScan or can no longer access the app, send an email to:</p>
           <ul>
             <li><strong>Email:</strong> <a href="mailto:bjbtlabs@gmail.com?subject=SutraScan%20Account%20Deletion%20Request"><code>bjbtlabs@gmail.com</code></a></li>
@@ -112,7 +119,7 @@
           </ul>
           <p>For your security, please <strong>write from the registered email address or complete ownership verification</strong> before we process the deletion. Verified requests are processed within <strong>7 to 30 days</strong> (typically within a week), and we will confirm by email once complete.</p>
 
-          <div class="callout">
+          <div class="callout" data-reveal="fast">
             <strong>Important Subscription Notice:</strong> Deleting your SutraScan account does <strong>not</strong> automatically cancel an active <strong>SutraScan Pro</strong> subscription billed through the Apple App Store or Google Play. To avoid future charges, cancel your subscription directly in your store’s Subscriptions settings:
             <ul>
               <li><a href="https://apps.apple.com/account/subscriptions">Manage Apple App Store Subscriptions</a></li>
@@ -120,7 +127,7 @@
             </ul>
           </div>
 
-          <h2>Data Deleted</h2>
+          <h2 id="del-deleted">Data Deleted</h2>
           <p>When your account deletion is completed, the following data is permanently erased from our servers:</p>
           <ul>
             <li><strong>Authentication Profile &amp; UID:</strong> Your account record in Supabase Auth (<code>auth.users</code> on <code>ap-south-1</code>, Mumbai, India), including your email address, display name, provider identity, and user UUID.</li>
@@ -128,7 +135,7 @@
             <li><strong>Cloud-Synced Study Data:</strong> All rows belonging to your account across <code>user_bookmarks</code> (saved verses), <code>user_notes</code> (personal study notes), and <code>user_state</code> (reading position, reader preferences, recent jumps, and sync metadata).</li>
           </ul>
 
-          <h2>Local On-Device Data</h2>
+          <h2 id="del-local">Local On-Device Data</h2>
           <p>Your local study database (<code>user_data.db</code>: bookmarks, personal notes, and cached on-device AI explanations) and local preferences remain on your device unless you take one of these actions:</p>
           <ul>
             <li>Enable <strong>“Also erase local study data on this device”</strong> during Step 1 of in-app account deletion (Option 1).</li>
@@ -137,7 +144,7 @@
           </ul>
           <p>Downloaded offline classical texts, the Sanskrit dictionary, and optional AI model weights are unaffected by cloud account deletion and can be removed separately via <strong>Settings → Offline Downloads → Manage Storage</strong> or by uninstalling the app.</p>
 
-          <h2>Data Retained</h2>
+          <h2 id="del-retained">Data Retained</h2>
           <ul>
             <li><strong>SutraScan / Supabase Servers:</strong> <strong>Zero</strong> personal profile data, study notes, bookmarks, or sync records are retained after deletion is completed.</li>
             <li><strong>Advertising &amp; Tracking:</strong> SutraScan maintains <strong>zero</strong> ad-tracking profiles and contains zero advertising SDKs.</li>
@@ -150,7 +157,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid">
+      <div class="footer-grid" data-stagger="fast">
         <div>
           <a class="footer-brand" href="../">
             <img src="../assets/jyoti-lotus.svg" alt="" width="32" height="32" />

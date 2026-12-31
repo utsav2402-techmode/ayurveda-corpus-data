@@ -10,6 +10,7 @@
   --surface-alt: #F2F1EE;
   --hero-tint: #F6EFE3;
   --header-bg: rgba(250, 247, 242, 0.88);
+  --header-bg-scrolled: rgba(250, 247, 242, 0.96);
   --text: #1F1915;
   --muted: #625B55;
   --border: #E4DDD2;
@@ -55,6 +56,7 @@
     --surface-alt: #16100C;
     --hero-tint: #17100A;
     --header-bg: rgba(16, 11, 9, 0.88);
+    --header-bg-scrolled: rgba(16, 11, 9, 0.96);
     --text: #F5EFE6;
     --muted: #BFB4A6;
     --border: #33271D;
@@ -1194,5 +1196,488 @@ h3 {
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
+
+  .js-motion [data-reveal],
+  .js-motion [data-stagger] > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .phone-float-wrap,
+  .hero-emblem-breath {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .screen-card img {
+    transform: none !important;
+  }
+
+  .section-head::after {
+    transform: scaleX(1) !important;
+  }
+
+  .scroll-progress {
+    display: none !important;
+  }
+}
+
+/* =====================================================================
+ * Heritage Manuscript Animations & Tactile Micro-Interactions
+ * Pure CSS + GPU-composited transforms/opacity. Progressive enhancement
+ * gated strictly behind html.js-motion so no-JS & reduced-motion render
+ * 100% visible immediately.
+ * ===================================================================== */
+
+/* Smooth anchor scrolling offsets below sticky header */
+h2[id],
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+/* Sticky header scroll depth & 2px burnished-gold progress hairline */
+.site-header {
+  transition: background-color 0.24s ease, border-color 0.24s ease;
+}
+
+.site-header.is-scrolled {
+  background: var(--header-bg-scrolled);
+  border-bottom-color: rgba(142, 95, 10, 0.26);
+}
+
+@media (prefers-color-scheme: dark) {
+  .site-header.is-scrolled {
+    border-bottom-color: rgba(242, 184, 75, 0.26);
+  }
+}
+
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-text), var(--accent));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+  z-index: 105;
+}
+
+/* Jyoti-Lotus emblem hover bloom & ambient breath */
+.brand img,
+.footer-brand img {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+}
+
+.brand:hover img,
+.brand:focus-visible img,
+.footer-brand:hover img,
+.footer-brand:focus-visible img {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 8px rgba(201, 118, 8, 0.42));
+}
+
+@keyframes jyotiBreath {
+  0%, 100% {
+    filter: drop-shadow(0 0 2px rgba(201, 118, 8, 0.16));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(242, 184, 75, 0.36));
+    transform: scale(1.035);
+  }
+}
+
+.hero-emblem-breath {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-emblem-breath img {
+  width: 22px;
+  height: 22px;
+  animation: jyotiBreath 5.2s ease-in-out infinite;
+}
+
+/* Burnished-gold underline draw for nav & footer links */
+.site-nav a:not(.header-cta),
+.footer-col a {
+  position: relative;
+}
+
+.site-nav a:not(.header-cta)::after,
+.footer-col a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1.5px;
+  background: var(--accent-text);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-col a::after {
+  background: var(--footer-label);
+  bottom: -2px;
+}
+
+.site-nav a:not(.header-cta):hover::after,
+.site-nav a:not(.header-cta):focus-visible::after,
+.site-nav a:not(.header-cta)[aria-current="page"]::after,
+.footer-col a:hover::after,
+.footer-col a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.footer-col a:hover {
+  text-decoration: none;
+}
+
+/* Smooth Mobile Drawer slide + opacity & staggered link entrance */
+.mobile-drawer {
+  display: block;
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.24s ease, visibility 0s linear 0.24s;
+}
+
+.mobile-drawer.is-open {
+  visibility: visible;
+  pointer-events: auto;
+  opacity: 1;
+  transition: opacity 0.24s ease, visibility 0s linear 0s;
+}
+
+.mobile-drawer-panel {
+  transform: translateY(-16px);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mobile-drawer.is-open .mobile-drawer-panel {
+  transform: translateY(0);
+}
+
+.mobile-drawer-links a {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), color 0.16s ease;
+  transition-delay: 0ms;
+}
+
+.mobile-drawer.is-open .mobile-drawer-links a {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(var(--i, 0) * 40ms + 60ms);
+}
+
+/* Primary CTA diagonal warm-gold light sheen + tactile press */
+.btn-primary,
+.btn-inverse,
+.header-cta {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after,
+.btn-inverse::after,
+.header-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(255, 243, 209, 0.42) 50%,
+    transparent 76%
+  );
+  transform: translateX(-140%);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-primary:hover::after,
+.btn-primary:focus-visible::after,
+.btn-inverse:hover::after,
+.btn-inverse:focus-visible::after,
+.header-cta:hover::after,
+.header-cta:focus-visible::after {
+  transform: translateX(140%);
+}
+
+.btn:active,
+.header-cta:active {
+  transform: scale(0.98) !important;
+}
+
+/* Contain hero tilt & ambient float cleanly (zero horizontal overflow) */
+.band-hero {
+  overflow: clip;
+}
+
+.hero-visual {
+  perspective: 900px;
+}
+
+@keyframes phoneFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.phone-float-wrap {
+  width: 100%;
+  max-width: 310px;
+  animation: phoneFloat 6s ease-in-out infinite;
+}
+
+@media (max-width: 860px) {
+  .phone-float-wrap {
+    max-width: 250px;
+  }
+}
+
+.phone-frame[data-tilt] {
+  transform-style: preserve-3d;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease;
+  will-change: transform;
+}
+
+.phone-frame[data-tilt].is-tilting {
+  transition: transform 0.08s ease-out, border-color 0.24s ease;
+}
+
+/* Progressive-enhancement reveal hooks (strictly under .js-motion) */
+.js-motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.58s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.js-motion [data-reveal="fast"] {
+  transform: translateY(8px);
+  transition:
+    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.js-motion [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Section editorial burnished-gold hairline draw */
+.section-head::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 2px;
+  margin-top: 18px;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 160ms;
+}
+
+.section-head-center::after {
+  margin-left: auto;
+  margin-right: auto;
+  transform-origin: 50% 50%;
+}
+
+html:not(.js-motion) .section-head::after,
+.section-head.is-visible::after {
+  transform: scaleX(1);
+}
+
+/* Tactile cards: lift, warm gold border illumination & top hairline */
+.card,
+.step-card,
+.stat-card,
+.price-card,
+.support-card,
+.screen-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.26s ease;
+}
+
+.card::before,
+.step-card::before,
+.stat-card::before,
+.price-card::before,
+.support-card::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.26s ease;
+  pointer-events: none;
+}
+
+.card:hover,
+.card:focus-within,
+.step-card:hover,
+.step-card:focus-within,
+.stat-card:hover,
+.stat-card:focus-within,
+.price-card:hover,
+.price-card:focus-within,
+.support-card:hover,
+.support-card:focus-within {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.card:hover::before,
+.step-card:hover::before,
+.stat-card:hover::before,
+.price-card:hover::before,
+.support-card:hover::before {
+  opacity: 1;
+}
+
+.step-num {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.step-card:hover .step-num {
+  transform: translateX(4px);
+}
+
+/* Recommended Pro card badge shimmer on hover */
+.price-card-featured .price-badge {
+  position: relative;
+  overflow: hidden;
+}
+
+.price-card-featured .price-badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 20%,
+    rgba(255, 243, 209, 0.5) 50%,
+    transparent 80%
+  );
+  transform: translateX(-140%);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.price-card-featured:hover .price-badge::after,
+.price-card-featured:focus-within .price-badge::after {
+  transform: translateX(140%);
+}
+
+/* Inside SutraScan showcase images: reveal settle + hover micro-zoom */
+.screen-media {
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.screen-card img {
+  transform: scale(1);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-motion .screen-card:not(.is-visible) img {
+  transform: scale(1.04);
+}
+
+.screen-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.screen-card:hover img {
+  transform: scale(1.025);
+}
+
+/* Smooth FAQ Accordion transitions & active gold border tint */
+.faq-item {
+  transition: border-color 0.24s ease;
+}
+
+.faq-item[open] {
+  border-color: var(--accent);
+}
+
+.faq-item summary::after {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease, color 0.24s ease;
+}
+
+.faq-item[open] summary::after {
+  content: "+";
+  transform: rotate(45deg);
+}
+
+/* Legal & Support in-page TOC jump pills (with scroll-spy active state) */
+.toc-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.toc-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.toc-pill:hover,
+.toc-pill:focus-visible {
+  border-color: var(--accent-text);
+  color: var(--accent-text);
+  transform: translateY(-1px);
+}
+
+.toc-pill.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+/* Keep reveal states active for JS-enhanced containers that also define hover lifts */
+.js-motion [data-reveal].is-visible:hover {
+  transform: translateY(-4px);
+}
+.js-motion .section-head[data-reveal].is-visible:hover,
+.js-motion .doc-card[data-reveal].is-visible:hover,
+.js-motion .callout[data-reveal].is-visible:hover,
+.js-motion .cta-box[data-reveal].is-visible:hover,
+.js-motion .pill[data-reveal].is-visible:hover,
+.js-motion .hero-actions[data-reveal].is-visible:hover,
+.js-motion .phone-float-wrap[data-reveal].is-visible:hover,
+.js-motion .footer-col[data-reveal].is-visible:hover,
+.js-motion .faq-item[data-reveal].is-visible:hover {
+  transform: translateY(0);
+}
+
+/* Subtle footer-brand bloom & ensure footer columns keep clean alignment */
+.footer-grid > div[data-reveal] {
+  min-width: 0;
 }
